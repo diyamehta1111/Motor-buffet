@@ -1,0 +1,114 @@
+# Arduino + DC Motor + DFPlayer Mini Wiring Connections
+
+## Project Overview
+
+This document lists **only the physical wiring connections** for:
+
+-   Arduino UNO
+-   DFPlayer Mini
+-   DC Motor (with 2N2222A transistor)
+-   LED
+-   Manual switch (jumper wire)
+-   Flyback diode
+
+------------------------------------------------------------------------
+
+# Pin Map
+
+  Component                 Arduino Pin
+  ------------------------- ---------------------------
+  Switch (jumper)           D2
+  LED                       D6
+  Motor (transistor base)   D9
+  DFPlayer TX               D11
+  DFPlayer RX               D10 (through 1k resistor)
+  5V                        5V
+  Ground                    GND
+
+------------------------------------------------------------------------
+
+# 1. Switch (Manual Jumper)
+
+Connect:
+
+D2 → Jumper Wire → GND
+
+-   Jumper connected = ON\
+-   Jumper removed = OFF\
+-   Use INPUT_PULLUP in code
+
+------------------------------------------------------------------------
+
+# 2. LED
+
+Connections:
+
+D6 → 220Ω resistor → LED long leg (+)\
+LED short leg (--) → GND
+
+------------------------------------------------------------------------
+
+# 3. DC Motor (Using 2N2222A Transistor)
+
+## Transistor Orientation
+
+Hold transistor with flat side facing you:
+
+Left = Emitter\
+Middle = Base\
+Right = Collector
+
+## Wiring
+
+Motor + → +5V (motor supply rail)\
+Motor -- → Collector (right leg)\
+Emitter (left leg) → GND
+
+D9 → 1k resistor → Base (middle leg)
+
+------------------------------------------------------------------------
+
+## Flyback Diode (1N4007)
+
+Place directly across motor terminals:
+
+Stripe (silver band) → Motor +\
+Non-stripe → Motor --
+
+------------------------------------------------------------------------
+
+# 4. DFPlayer Mini
+
+## Power
+
+DFPlayer VCC → 5V\
+DFPlayer GND → GND
+
+## Serial
+
+DFPlayer TX → D11
+
+D10 → 1k resistor → DFPlayer RX
+
+## Speaker
+
+Speaker wire 1 → SPK1\
+Speaker wire 2 → SPK2
+
+Do NOT connect speaker to GND.
+
+------------------------------------------------------------------------
+
+# 5. Shared Ground (Critical)
+
+All grounds must connect together:
+
+-   Arduino GND
+-   Motor supply GND
+-   DFPlayer GND
+-   Transistor emitter
+-   LED GND
+-   Switch GND
+
+
+
